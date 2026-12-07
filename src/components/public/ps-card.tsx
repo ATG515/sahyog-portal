@@ -48,7 +48,7 @@ export function PSCard({
           <PublicStatusBadge status={ps.status} />
         </div>
         <h3 className="text-h3">{ps.title}</h3>
-        <p className="mt-auto text-caption">{ps.club.shortName}</p>
+        <p className="mt-auto text-caption">{ps.club.name}</p>
       </div>
       <span
         aria-hidden

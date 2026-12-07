@@ -160,7 +160,7 @@ function ActionCard({ ps }: { ps: PSDetail }) {
           ["Points", `Up to ${ps.points}`],
           ["Team", `Up to ${ps.maxTeam} members`],
           ["Due", ps.deadline ? fmtDayTime(ps.deadline) : "To be set"],
-          ["Set by", ps.club.shortName],
+          ["Set by", ps.club.name],
         ].map(([k, v]) => (
           <div key={k} className="flex items-center justify-between gap-4 border-t border-ink py-3 text-small">
             <dt>{k}</dt>

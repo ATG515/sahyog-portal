@@ -131,7 +131,7 @@ function Overview() {
                 <RowTitle>{r.ps.title}</RowTitle>
               </Cell>
               <Cell width="md:w-[110px]" className="flex items-center gap-2">
-                <Tag>{r.ps.club.shortName}</Tag>
+                <Tag>{r.ps.club.name}</Tag>
                 <span className="md:hidden">
                   <StageBadge stage={r.stage} />
                 </span>
@@ -200,7 +200,7 @@ export function ConvenerProblem({ params }: { params: Promise<{ psId: string }> 
         tags={
           <>
             <Tag>{PREP_LABEL[data.ps.prep]}</Tag>
-            <Tag>{data.ps.club.shortName}</Tag>
+            <Tag>{data.ps.club.name}</Tag>
             <StageBadge stage={data.stage} />
           </>
         }

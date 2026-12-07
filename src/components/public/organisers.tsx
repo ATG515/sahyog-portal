@@ -70,7 +70,7 @@ export function OrganisersView() {
                         : c.shortName}
                     </span>
                     <div className="flex min-w-0 flex-1 flex-col gap-2">
-                      <p className="text-h4">{c.shortName}</p>
+                      <p className="text-h4">{c.name}</p>
                       <p className="text-small">
                         {c.description}
                         {c.psCodes.length > 0 && (

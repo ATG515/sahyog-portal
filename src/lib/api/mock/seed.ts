@@ -47,7 +47,7 @@ export interface Db {
   archive: Archive;
 }
 
-export const DB_VERSION = 6;
+export const DB_VERSION = 7;
 
 const season: Season = {
   id: "s2026",
@@ -150,7 +150,7 @@ const clubs: Club[] = [
   },
   {
     id: "yec",
-    name: "YEC",
+    name: "Youth Empowerment Club",
     shortName: "YEC",
     description: "Builds programmes that help students lead, organise and take ideas to the hostels.",
     email: "yec@iitg.ac.in",
@@ -168,9 +168,9 @@ const clubs: Club[] = [
   },
   {
     id: "aic",
-    name: "AIC",
+    name: "Academic Initiatives Club",
     shortName: "AIC",
-    description: "Works on sustainability and energy use in hostels and academic buildings.",
+    description: "Runs academic support, peer learning and study-space initiatives across the hostels.",
     email: "aic@iitg.ac.in",
     instagram: "https://instagram.com",
     username: "aic",
@@ -632,7 +632,7 @@ const archive: Archive = {
   byProblem: [
     {
       code: "01",
-      club: "YEC",
+      club: "Youth Empowerment Club",
       prep: "High prep",
       title: "Cut single-use plastic in hostel canteens",
       podium: [
@@ -656,7 +656,7 @@ const archive: Archive = {
     },
     {
       code: "03",
-      club: "SWB",
+      club: "Students’ Welfare Board",
       prep: "High prep",
       title: "A campus podcast on student wellbeing",
       podium: [
@@ -668,7 +668,7 @@ const archive: Archive = {
     },
     {
       code: "04",
-      club: "SSC",
+      club: "Social Service Club",
       prep: "Mid prep",
       title: "Safer cycling lanes on the main road",
       podium: [
@@ -680,7 +680,7 @@ const archive: Archive = {
     },
     {
       code: "05",
-      club: "AIC",
+      club: "Academic Initiatives Club",
       prep: "Low prep",
       title: "Low-cost fixes for hostel water leaks",
       podium: [
