@@ -1,26 +1,498 @@
 @import "tailwindcss";
 
+/*
+ * Sahyog design tokens, mirrored from the Figma variables
+ * (Primitives, Color, Theme, Layout collections). Names follow Figma so
+ * code and design read the same.
+ */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Primitives */
+  --ink-950: #0a0a0a;
+  --ink-900: #222222;
+  --grey-700: #545454;
+  --grey-600: #717171;
+  --grey-400: #a3a3a3;
+  --grey-300: #cbcbcb;
+  --white: #ffffff;
+  --stone-100: #ecece7;
+  --rose-800: #842b27;
+  --rose-200: #f2d8d3;
+  --red-500: #ff4141;
+  --red-700: #c8281e;
+
+  /* Color */
+  --color-bg-surface: var(--white);
+  --color-bg-subtle: var(--stone-100);
+  --color-bg-inverse: var(--ink-950);
+  --color-text-primary: var(--ink-950);
+  --color-text-muted: var(--grey-600);
+  --color-text-on-inverse: var(--white);
+  --color-text-disabled: var(--grey-400);
+  --color-border-strong: var(--ink-950);
+  --color-border-field: var(--grey-700);
+  --color-border-disabled: var(--grey-400);
+  --color-border-focus: var(--grey-300);
+  --color-action-primary: var(--ink-950);
+  --color-action-primary-hover: var(--ink-900);
+  --color-action-disabled: var(--grey-400);
+  --color-action-pressed-tint: rgb(10 10 10 / 0.05);
+  --color-nav-active: var(--rose-800);
+
+  --status-error: var(--red-700);
+  --status-error-line: var(--red-500);
+  --status-error-bg: var(--rose-200);
+  --status-success: #4f5634;
+  --status-success-bg: #e2e9c4;
+  --status-warning: #91411a;
+  --status-warning-bg: #f2cfb4;
+  --status-info: #294f54;
+  --status-info-bg: #cfe2e0;
+  --status-neutral: var(--grey-700);
+  --status-neutral-bg: var(--stone-100);
+
+  /* Theme: Clay is the default; data-theme switches the family. */
+  --theme-page-bg: #fdf3ec;
+  --theme-panel: #e7a579;
+  --theme-accent: #91411a;
+  --theme-dot: #e7a579;
+  --theme-inset: #f8e4d5;
+  --theme-line: #f2cfb4;
+}
+
+[data-theme="neutral"] {
+  --theme-page-bg: #fef9f2;
+  --theme-panel: #ecece7;
+  --theme-accent: #0a0a0a;
+  --theme-dot: #a3a3a3;
+  --theme-inset: #ecece7;
+  --theme-line: #cbcbcb;
+}
+[data-theme="rose"] {
+  --theme-page-bg: #f7ebea;
+  --theme-panel: #d7a49c;
+  --theme-accent: #842b27;
+  --theme-dot: #f2d8d3;
+  --theme-inset: #f2d8d3;
+  --theme-line: #d7a49c;
+}
+[data-theme="sage"] {
+  --theme-page-bg: #f8fbeb;
+  --theme-panel: #cbd6a2;
+  --theme-accent: #4f5634;
+  --theme-dot: #cbd6a2;
+  --theme-inset: #eef2da;
+  --theme-line: #cbd6a2;
+}
+[data-theme="sea"] {
+  --theme-page-bg: #ecf3f3;
+  --theme-panel: #a8c7c4;
+  --theme-accent: #294f54;
+  --theme-dot: #a8c7c4;
+  --theme-inset: #dceae8;
+  --theme-line: #a8c7c4;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-sofia), "Sofia Sans Extra Condensed", sans-serif;
+  --font-sans: var(--font-inter), "Inter", system-ui, sans-serif;
+
+  --color-ink: var(--color-text-primary);
+  --color-ink-hover: var(--color-action-primary-hover);
+  --color-muted: var(--color-text-muted);
+  --color-disabled: var(--color-text-disabled);
+  --color-surface: var(--color-bg-surface);
+  --color-subtle: var(--color-bg-subtle);
+  --color-field: var(--color-border-field);
+  --color-focus: var(--color-border-focus);
+  --color-tint: var(--color-action-pressed-tint);
+  --color-nav-active: var(--color-nav-active);
+  --color-grey-300: var(--grey-300);
+
+  --color-page: var(--theme-page-bg);
+  --color-panel: var(--theme-panel);
+  --color-accent: var(--theme-accent);
+  --color-dot: var(--theme-dot);
+  --color-inset: var(--theme-inset);
+  --color-line: var(--theme-line);
+
+  --color-error: var(--status-error);
+  --color-error-line: var(--status-error-line);
+  --color-error-bg: var(--status-error-bg);
+  --color-success: var(--status-success);
+  --color-success-bg: var(--status-success-bg);
+  --color-warning: var(--status-warning);
+  --color-warning-bg: var(--status-warning-bg);
+  --color-info: var(--status-info);
+  --color-info-bg: var(--status-info-bg);
+  --color-neutral: var(--status-neutral);
+  --color-neutral-bg: var(--status-neutral-bg);
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 56px;
+
+  /* Only one weight exists in this system. */
+  --font-weight-medium: 400;
+  --font-weight-semibold: 400;
+  --font-weight-bold: 400;
+  --font-weight-extrabold: 400;
+  --font-weight-black: 400;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/*
+ * Type scale from the Figma text styles. Headings switch to the
+ * Heading/Mobile/* sizes below 768px.
+ */
+@utility text-display {
+  font-family: var(--font-display);
+  font-size: 150px;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  @media (width >= 48rem) {
+    font-size: 330px;
+  }
+}
+@utility text-h1 {
+  font-family: var(--font-display);
+  font-size: 56px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  @media (width >= 48rem) {
+    font-size: 88px;
+  }
+}
+@utility text-h2 {
+  font-family: var(--font-display);
+  font-size: 44px;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  @media (width >= 48rem) {
+    font-size: 68px;
+  }
+}
+@utility text-h3 {
+  font-family: var(--font-display);
+  font-size: 32px;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  @media (width >= 48rem) {
+    font-size: 40px;
+  }
+}
+@utility text-h4 {
+  font-family: var(--font-display);
+  font-size: 26px;
+  line-height: 1.15;
+  letter-spacing: -0.005em;
+  @media (width >= 48rem) {
+    font-size: 30px;
+  }
+}
+@utility text-h5 {
+  font-family: var(--font-display);
+  font-size: 20px;
+  line-height: 1.2;
+  @media (width >= 48rem) {
+    font-size: 24px;
+  }
+}
+@utility text-lead {
+  font-family: var(--font-sans);
+  font-size: 20px;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+@utility text-body {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+}
+@utility text-small {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.45;
+}
+@utility text-caption {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 1.4;
+}
+@utility text-eyebrow {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+@utility text-tag {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 1.1;
+}
+@utility text-btn {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.1;
+}
+@utility text-btn-sm {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.1;
+}
+@utility text-field {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+}
+
+@utility shell {
+  /* Content wrapper: columns 3–22 of the 24-column grid (1158px at 1440). */
+  width: 100%;
+  max-width: 1206px;
+  margin-inline: auto;
+  padding-inline: 16px;
+  @media (width >= 48rem) {
+    padding-inline: 24px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--color-text-primary);
+    background: var(--color-bg-surface);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  b,
+  strong {
+    font-weight: 400;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-text-primary);
+    outline-offset: 2px;
+  }
+  button {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  ::selection {
+    background: var(--theme-panel);
+  }
+}
+
+@layer base {
+  em {
+    font-style: italic;
+  }
+}
+
+/* ---------- Motion ----------
+ * One easing family for the whole site. Things arrive on a long, soft
+ * ease-out and leave quicker on an ease-in, so the new state wins.
+ */
+@theme static {
+  /* Also the Tailwind ease-out, ease-in and ease-in-out utilities. */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in: cubic-bezier(0.55, 0, 0.75, 0.2);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/*
+ * Side CTA cards stay in view on wide screens: 32px below the top bar while
+ * it shows, 32px from the top once it slides away.
+ */
+@media (width >= 64rem) {
+  .sticky-side {
+    position: sticky;
+    top: 112px;
+    transition: top 500ms var(--ease-out);
+  }
+  html[data-nav="hidden"] .sticky-side {
+    top: 32px;
+  }
+}
+
+/* Page and in-place transitions (components/motion/page-transition). */
+.page-enter {
+  animation: page-in 640ms var(--ease-out) both;
+}
+.swap-enter {
+  animation: swap-in 460ms var(--ease-out) both;
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+    filter: blur(4px);
+  }
+}
+@keyframes swap-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+/* Popovers and menus grow out of their trigger. */
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.97);
+  }
+}
+@utility pop-in {
+  transform-origin: top right;
+  animation: pop-in 220ms var(--ease-out) both;
+}
+
+/* Native <dialog>: fades and lifts in, and back out when closed. */
+@utility dialog-motion {
+  opacity: 0;
+  translate: 0 16px;
+  scale: 0.97;
+  transition:
+    opacity 220ms var(--ease-in),
+    translate 220ms var(--ease-in),
+    scale 220ms var(--ease-in),
+    overlay 220ms allow-discrete,
+    display 220ms allow-discrete;
+  &[open] {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+    transition-duration: 380ms;
+    transition-timing-function: var(--ease-out);
+  }
+  @starting-style {
+    &[open] {
+      opacity: 0;
+      translate: 0 24px;
+      scale: 0.97;
+    }
+  }
+  &::backdrop {
+    background-color: rgb(10 10 10 / 0);
+    transition:
+      background-color 300ms var(--ease-out),
+      overlay 300ms allow-discrete,
+      display 300ms allow-discrete;
+  }
+  &[open]::backdrop {
+    background-color: rgb(10 10 10 / 0.35);
+  }
+  @starting-style {
+    &[open]::backdrop {
+      background-color: rgb(10 10 10 / 0);
+    }
+  }
+}
+
+/* Full-screen mobile menu. */
+@keyframes sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+}
+@keyframes sheet-out {
+  to {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+@keyframes item-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+/*
+ * Entrances. The `motion` class is set on <html> before first paint
+ * (unless reduced motion is on), so nothing is hidden without JS.
+ * RevealObserver adds data-shown as each element scrolls into view, with
+ * a --reveal-delay that staggers everything arriving together.
+ */
+html.motion [data-reveal="up"] {
+  opacity: 0;
+  transform: translateY(36px);
+  transition:
+    opacity 800ms var(--ease-out),
+    transform 1000ms var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+html.motion [data-reveal="fade"] {
+  opacity: 0;
+  transition: opacity 900ms var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+html.motion [data-reveal="up"][data-shown],
+html.motion [data-reveal="fade"][data-shown] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Text: each word sits in a mask on its line and slides up from the baseline. */
+.line-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  /* Room for descenders and italic overhang, given back with the margin. */
+  padding: 0.08em 0.1em 0.18em;
+  margin: -0.08em -0.1em -0.18em;
+}
+.line-word {
+  display: inline-block;
+}
+html.motion [data-reveal="lines"] .line-word {
+  transform: translateY(135%);
+  transition: transform 1000ms var(--ease-out);
+  transition-delay: calc(var(--reveal-delay, 0ms) + var(--line, 0) * 90ms);
+}
+html.motion [data-reveal="lines"][data-shown] .line-word {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+  }
+}
+@keyframes toast-out {
+  to {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
 }
