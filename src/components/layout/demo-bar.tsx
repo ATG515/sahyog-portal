@@ -51,6 +51,11 @@ const ACCOUNTS = [
   ["Convener", "convener"],
 ];
 
+const DESIGN_LINKS = [
+  ["Figma design", "https://www.figma.com/design/SnVs6JQWqpgqe9gtiaQju2/Sahyog-Portal"],
+  ["FigJam research board", "https://www.figma.com/board/XHFa3RQTlX14MDvkHoeUNY/Sahyog-Portal-Research"],
+];
+
 export function DemoBar() {
   const now = useNow();
   const qc = useQueryClient();
@@ -96,6 +101,16 @@ export function DemoBar() {
               <li key={r} className="contents">
                 <span className="text-white/50">{r}</span>
                 <span className="truncate">{u}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-3 mb-1 tracking-[0.06em] text-white/60 uppercase">Design files</p>
+          <ul className="mb-3 flex flex-col gap-0.5 px-2.5">
+            {DESIGN_LINKS.map(([label, href]) => (
+              <li key={href}>
+                <a href={href} target="_blank" rel="noreferrer" className="underline-offset-2 hover:underline">
+                  {label} ↗
+                </a>
               </li>
             ))}
           </ul>
