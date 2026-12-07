@@ -47,7 +47,7 @@ export interface Db {
   archive: Archive;
 }
 
-export const DB_VERSION = 7;
+export const DB_VERSION = 8;
 
 const season: Season = {
   id: "s2026",
@@ -159,16 +159,16 @@ const clubs: Club[] = [
   },
   {
     id: "awareness",
-    name: "Awareness Club",
-    shortName: "Awareness Club",
-    description: "Runs campaigns on health, safety and wellbeing across the hostels.",
+    name: "Saathi Counselling Club",
+    shortName: "SCC",
+    description: "Runs peer support and counselling outreach for mental health and wellbeing across the hostels.",
     email: "awareness@iitg.ac.in",
     instagram: "https://instagram.com",
     username: "awareness",
   },
   {
     id: "aic",
-    name: "Academic Initiatives Club",
+    name: "Academic Initiative Club",
     shortName: "AIC",
     description: "Runs academic support, peer learning and study-space initiatives across the hostels.",
     email: "aic@iitg.ac.in",
@@ -644,7 +644,7 @@ const archive: Archive = {
     },
     {
       code: "02",
-      club: "Awareness Club",
+      club: "Saathi Counselling Club",
       prep: "Mid prep",
       title: "Peer support for first-year students",
       podium: [
@@ -680,7 +680,7 @@ const archive: Archive = {
     },
     {
       code: "05",
-      club: "Academic Initiatives Club",
+      club: "Academic Initiative Club",
       prep: "Low prep",
       title: "Low-cost fixes for hostel water leaks",
       podium: [

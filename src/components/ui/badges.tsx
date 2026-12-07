@@ -42,7 +42,7 @@ export function StatusBadge({ tone, children, className }: { tone: Tone; childre
   );
 }
 
-/** Filter chip: uppercase, outlined; the selected chip takes the panel colour. */
+/** Filter chip: sentence case, Inter 14, outlined; the selected chip takes the panel colour. */
 export function Chip({
   selected,
   onClick,
@@ -60,7 +60,7 @@ export function Chip({
       {...rest}
       onClick={onClick}
       className={cn(
-        "inline-flex items-center whitespace-nowrap rounded-full border border-ink px-5 py-[11px] text-eyebrow transition-colors",
+        "inline-flex items-center whitespace-nowrap rounded-full border border-ink px-5 py-[9px] text-small transition-colors",
         selected ? "border-panel bg-panel" : "hover:bg-tint",
       )}
     >
