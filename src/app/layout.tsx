@@ -25,7 +25,6 @@ export const metadata: Metadata = {
     template: "%s · Sahyog",
   },
   description: "Sahyog is the welfare vertical of the General Championship at IIT Guwahati.",
-  icons: { icon: "/images/swb-logo.png" },
 };
 
 export const viewport: Viewport = {
