@@ -205,8 +205,6 @@ const STAGE = [
 function Problems() {
   const { data } = useProblems();
   const cards = data ? pickProblems(data) : [];
-  const track = useRef<HTMLDivElement>(null);
-  const [slide, setSlide] = useState(0);
 
   return (
     <section className="flex flex-col items-center gap-6 overflow-hidden px-4 py-16 md:gap-10 md:px-[141px] md:py-[120px]">
@@ -225,34 +223,19 @@ function Problems() {
           STAGE.map((s, i) => <Skeleton key={i} className={cn("absolute h-[560px] w-[360px] rounded-md", s.pos)} />)}
       </div>
 
-      {/* Mobile and tablet carousel */}
+      {/* Mobile and tablet stack */}
       <div className="flex w-full flex-col items-center gap-6 xl:hidden">
         <Lines as="h2" className="text-display">
           Problems
         </Lines>
-        <div
-          ref={track}
-          onScroll={(e) => {
-            const el = e.currentTarget;
-            const w = el.firstElementChild?.clientWidth ?? 1;
-            setSlide(Math.round(el.scrollLeft / (w + 12)));
-          }}
-          className="-mx-4 flex w-[calc(100%+32px)] snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-4 px-4 pb-2 [scrollbar-width:none]"
-        >
+        {/* One stacked column below desktop, so nothing scrolls sideways inside the section. */}
+        <div className="grid w-full max-w-[560px] auto-rows-fr grid-cols-1 gap-3 md:gap-6">
           {cards.map((ps) => (
-            <div key={ps.id} data-reveal="up" className="w-[300px] shrink-0 snap-start md:w-[360px]">
+            <div key={ps.id} data-reveal="up" className="h-full">
               <PSCard ps={ps} tilt="" className="h-full" />
             </div>
           ))}
-          {!data && <Skeleton className="h-[460px] w-[300px] shrink-0 rounded-md" />}
-        </div>
-        <div className="flex gap-1.5" aria-hidden>
-          {cards.map((ps, i) => (
-            <span
-              key={ps.id}
-              className={cn("h-1.5 rounded-full transition-all", i === slide ? "w-[18px] bg-ink" : "w-1.5 bg-disabled")}
-            />
-          ))}
+          {!data && <Skeleton className="h-[460px] rounded-md" />}
         </div>
       </div>
 
