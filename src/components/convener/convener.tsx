@@ -131,7 +131,11 @@ function Overview() {
                 <RowTitle>{r.ps.title}</RowTitle>
               </Cell>
               <Cell width="md:w-[110px]" className="flex items-center gap-2">
-                <Tag>{r.ps.club.name}</Tag>
+                <Tag>
+                  <abbr title={r.ps.club.name} className="no-underline">
+                    {r.ps.club.shortName}
+                  </abbr>
+                </Tag>
                 <span className="md:hidden">
                   <StageBadge stage={r.stage} />
                 </span>
